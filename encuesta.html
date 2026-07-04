@@ -36,7 +36,7 @@
   .btn-green:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(15,178,126,.5)}
 
   /* INTRO */
-  .intro{padding:70px 0 90px}
+  .intro{padding:70px 22px 90px}
   .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
   .intro h1{font-size:clamp(2rem,5.4vw,3.1rem);font-weight:900;letter-spacing:-.025em;line-height:1.08;margin-bottom:20px}
   .intro h1 em{font-style:normal;color:var(--petrol)}
@@ -48,7 +48,7 @@
   .meta-note{font-size:.88rem;color:var(--ink-3);margin-top:16px}
 
   /* FORM */
-  .form-shell{padding:36px 0 90px;display:none}
+  .form-shell{padding:36px 22px 90px;display:none}
   .progress-head{margin-bottom:26px}
   .progress-label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;color:var(--ink-3);margin-bottom:8px}
   .progress-bar{height:8px;background:var(--bg-soft2);border-radius:99px;overflow:hidden}
@@ -82,7 +82,7 @@
   .privacy{font-size:.82rem;color:var(--ink-3);margin-top:22px;line-height:1.5}
 
   /* THANKS */
-  .thanks{display:none;padding:90px 0;text-align:center}
+  .thanks{display:none;padding:90px 22px;text-align:center}
   .thanks .big-chk{width:74px;height:74px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:2rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 28px}
   .thanks h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;letter-spacing:-.02em;max-width:640px;margin:0 auto 18px}
   .thanks p{color:var(--ink-2);font-size:1.08rem;max-width:560px;margin:0 auto 12px}
@@ -91,7 +91,13 @@
   footer{padding:44px 0;border-top:1px solid var(--line);background:#fff;margin-top:40px}
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
   .foot p{font-size:.85rem;color:var(--ink-3)}
-  @media(max-width:560px){ .form-nav{flex-direction:column-reverse} .form-nav .btn{width:100%} }
+  @media(max-width:560px){
+    .form-nav{flex-direction:column-reverse}
+    .form-nav .btn{width:100%}
+    .q{padding:20px 16px}
+    .intro{padding:48px 22px 70px}
+    .scale button{width:40px;height:40px}
+  }
 </style>
 </head>
 <body>
