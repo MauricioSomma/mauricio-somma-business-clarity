@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Diagnóstico gratuito de tu negocio | Mauricio Somma</title>
+<meta name="description" content="Recibí un diagnóstico profesional gratuito de tu negocio: los obstáculos que frenan tu crecimiento y un plan de acción de 90 días.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f6f7f9; --bg-soft2:#eef1f4;
+    --ink:#0c1622; --ink-2:#3a4656; --ink-3:#697587;
+    --petrol:#0d3b46; --deep:#0a2540;
+    --green:#0fb27e; --green-soft:#e7f7f1;
+    --line:#e7eaee; --radius:18px; --maxw:760px;
+    --error:#c0392b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg-soft);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.02rem;color:var(--ink);text-decoration:none}
+  .brand span{color:var(--green)}
+  .nav small{color:var(--ink-3);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:.98rem;padding:14px 28px;border-radius:999px;border:none;cursor:pointer;transition:transform .18s ease, box-shadow .25s ease;font-family:inherit}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(12,22,34,.5)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--bg-soft2)}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-green:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(15,178,126,.5)}
+
+  /* INTRO */
+  .intro{padding:70px 0 90px}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+  .intro h1{font-size:clamp(2rem,5.4vw,3.1rem);font-weight:900;letter-spacing:-.025em;line-height:1.08;margin-bottom:20px}
+  .intro h1 em{font-style:normal;color:var(--petrol)}
+  .intro .lead{font-size:1.12rem;color:var(--ink-2);max-width:600px;margin-bottom:30px}
+  .gets{display:grid;gap:12px;margin:0 0 34px}
+  .get{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+  .get .chk{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green-soft);display:flex;align-items:center;justify-content:center;margin-top:2px;color:var(--green);font-weight:800;font-size:.8rem}
+  .get p{color:var(--ink);font-weight:500;font-size:.98rem}
+  .meta-note{font-size:.88rem;color:var(--ink-3);margin-top:16px}
+
+  /* FORM */
+  .form-shell{padding:36px 0 90px;display:none}
+  .progress-head{margin-bottom:26px}
+  .progress-label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;color:var(--ink-3);margin-bottom:8px}
+  .progress-bar{height:8px;background:var(--bg-soft2);border-radius:99px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--green);border-radius:99px;width:0%;transition:width .35s ease}
+  .part-title{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .part-desc{color:var(--ink-3);font-size:.98rem;margin-bottom:28px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:16px}
+  .q.error-q{border-color:var(--error)}
+  .q label.qtext{display:block;font-weight:600;font-size:1.02rem;margin-bottom:14px;line-height:1.4}
+  .q .opt-note{font-size:.85rem;color:var(--ink-3);margin:-8px 0 14px}
+  .q input[type=text], .q input[type=email], .q input[type=number], .q textarea{
+    width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:.98rem;color:var(--ink);background:var(--bg-soft);outline:none;transition:border .2s}
+  .q input:focus, .q textarea:focus{border-color:var(--green);background:#fff}
+  .q textarea{min-height:84px;resize:vertical}
+  .opts{display:grid;gap:9px}
+  .opt{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 15px;cursor:pointer;transition:all .15s;background:var(--bg-soft)}
+  .opt:hover{border-color:#c9d2da}
+  .opt.sel{border-color:var(--green);background:var(--green-soft)}
+  .opt input{margin-top:4px;accent-color:var(--green)}
+  .opt span{font-size:.95rem;font-weight:500}
+  .scale{display:flex;gap:7px;flex-wrap:wrap}
+  .scale button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg-soft);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .15s;color:var(--ink-2)}
+  .scale button:hover{border-color:#c9d2da}
+  .scale button.sel{background:var(--green);border-color:var(--green);color:#fff}
+  .follow{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);display:none}
+  .follow label{display:block;font-weight:600;font-size:.92rem;color:var(--ink-2);margin-bottom:10px}
+  .err-msg{display:none;color:var(--error);font-size:.85rem;font-weight:600;margin-top:10px}
+  .q.error-q .err-msg{display:block}
+  .form-nav{display:flex;justify-content:space-between;gap:14px;margin-top:30px}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .privacy{font-size:.82rem;color:var(--ink-3);margin-top:22px;line-height:1.5}
+
+  /* THANKS */
+  .thanks{display:none;padding:90px 0;text-align:center}
+  .thanks .big-chk{width:74px;height:74px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:2rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 28px}
+  .thanks h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;letter-spacing:-.02em;max-width:640px;margin:0 auto 18px}
+  .thanks p{color:var(--ink-2);font-size:1.08rem;max-width:560px;margin:0 auto 12px}
+  .thanks .small{font-size:.9rem;color:var(--ink-3);margin-top:24px}
+
+  footer{padding:44px 0;border-top:1px solid var(--line);background:#fff;margin-top:40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .foot p{font-size:.85rem;color:var(--ink-3)}
+  @media(max-width:560px){ .form-nav{flex-direction:column-reverse} .form-nav .btn{width:100%} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Mauricio Somma<span>.</span></a>
+    <small>Diagnóstico de negocio</small>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro wrap" id="intro">
+  <div class="eyebrow">Diagnóstico gratuito · Pymes y emprendedores</div>
+  <h1>¿Qué tan preparado está tu negocio para <em>crecer</em>?</h1>
+  <p class="lead">Cada negocio tiene desafíos distintos. Algunos necesitan vender más. Otros, ordenar procesos. Otros, delegar. Otros, entender por qué trabajan tanto y sienten que avanzan poco.</p>
+  <p class="lead">Este diagnóstico fue diseñado para ayudarte a identificar con claridad cuáles son hoy los principales obstáculos que están frenando el crecimiento de tu negocio. Al completarlo, recibís sin costo:</p>
+  <div class="gets">
+    <div class="get"><div class="chk">✓</div><p>Un <strong>diagnóstico profesional de tu negocio</strong> en 6 dimensiones: estrategia, ventas, operaciones, finanzas, personas y datos.</p></div>
+    <div class="get"><div class="chk">✓</div><p>Los <strong>3 focos concretos</strong> que hoy están frenando tu crecimiento, con evidencia de tus propias respuestas.</p></div>
+    <div class="get"><div class="chk">✓</div><p>Un <strong>plan de acción de 90 días</strong> con primeros pasos ejecutables desde esta semana.</p></div>
+  </div>
+  <button class="btn btn-green" onclick="empezar()">Comenzar mi diagnóstico →</button>
+  <p class="meta-note">⏱ Te lleva entre 8 y 12 minutos · Tus datos son confidenciales. Al participar también colaborás con la construcción del Observatorio PyME 2026 (solo con datos agregados y anónimos).</p>
+</section>
+
+<!-- FORM -->
+<section class="form-shell wrap" id="formShell">
+  <div class="progress-head">
+    <div class="progress-label"><span id="partLabel">Parte 1</span><span id="pctLabel">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+  </div>
+  <div id="partBox"></div>
+  <div class="hp"><label>No completes este campo<input type="text" id="hpField" tabindex="-1" autocomplete="off"></label></div>
+  <div class="form-nav">
+    <button class="btn btn-ghost" id="btnPrev" onclick="mover(-1)">← Anterior</button>
+    <button class="btn btn-primary" id="btnNext" onclick="mover(1)">Continuar →</button>
+  </div>
+  <p class="privacy">🔒 Tus respuestas individuales son confidenciales: solo las usamos para elaborar tu diagnóstico. Los datos del Observatorio se publican únicamente de forma agregada y anónima. Podés pedir la eliminación de tus datos escribiendo a mauricio.somma@gmail.com.</p>
+</section>
+
+<!-- THANKS -->
+<section class="thanks wrap" id="thanks">
+  <div class="big-chk">✓</div>
+  <h2>¡Listo! Tu diagnóstico ya está en marcha.</h2>
+  <p>Vas a recibir tu <strong>diagnóstico con oportunidades de mejora</strong> en tu email en aproximadamente <strong>48 horas</strong>.</p>
+  <p>Gracias también por aportar a la construcción del Observatorio PyME 2026.</p>
+  <p class="small">Mientras tanto, si conocés a alguien más a quien le sirva un diagnóstico de su negocio, compartile este link.</p>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <p>Mauricio Somma · Observatorio PyME 2026</p>
+    <p>mauricio.somma@gmail.com · Buenos Aires</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN — pegar acá la URL del Google Apps Script
+   (ver INSTRUCCIONES_GOOGLE_SHEETS.md)
+   ============================================================ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbylD39Ce3I8cm6YdSGCUr-KlQNV2wbntkI6W4ZtMNCX3_XZxkU52JAQYK-VzxzDI25q6A/exec";
+
+/* ===== Definición de la encuesta v2.1 ===== */
+const ET_SOLO = "Emprendedor: trabajo solo";
+const PARTES = [
+ {t:"Tu negocio", d:"Empecemos por conocerte.", qs:[
+  {id:"p1", txt:"Nombre del negocio o empresa", tipo:"text", req:1},
+  {id:"p2", txt:"¿A qué te dedicás? (qué vendés y a quién)", tipo:"text", req:1},
+  {id:"p3", txt:"¿Hace cuántos años funciona el negocio?", tipo:"number", req:1},
+  {id:"p4", txt:"¿En qué etapa está hoy tu negocio?", tipo:"radio", req:1, opts:[ET_SOLO,"Negocio con 2-3 personas","Micro pyme: 4-10 personas","Pyme: más de 10 personas"]},
+  {id:"p5", txt:"Tu nombre y tu rol en el negocio", tipo:"text", req:1},
+  {id:"p6", txt:"¿En qué rango de facturación mensual se mueve hoy tu negocio? (aproximado, equivalente en USD)", nota:"Opcional. Solo se usa de forma agregada y anónima.", tipo:"radio", req:0, opts:["Menos de USD 2.000","USD 2.000 – 5.000","USD 5.000 – 15.000","USD 15.000 – 40.000","USD 40.000 – 100.000","Más de USD 100.000","Prefiero no responder"]},
+ ]},
+ {t:"Cómo está hoy", d:"Una foto rápida del presente.", qs:[
+  {id:"p7", txt:"En los últimos dos años, tu negocio:", tipo:"radio", req:1, opts:["Creció","Se mantuvo","Disminuyó","Tiene menos de 2 años"],
+    fu:[{id:"p7b", txt:"¿Cuál sentís que fue la principal causa?", tipo:"textarea", when:v=>!!v}]},
+  {id:"p8", txt:"¿Sentís que el negocio está alcanzando su verdadero potencial?", tipo:"radio", req:1, opts:["Sí","No","No estoy seguro"],
+    fu:[{id:"p8b", txt:"¿Por qué?", tipo:"textarea", when:v=>!!v}]},
+  {id:"p9", txt:"Del 1 al 10, ¿qué tan ordenado sentís que está tu negocio hoy?", tipo:"escala", req:1},
+  {id:"p10", txt:"Si pudieras cambiar UNA sola cosa de cómo funciona hoy tu negocio, ¿qué cambiarías?", tipo:"textarea", req:1},
+ ]},
+ {t:"Estrategia y decisiones", d:"Cómo pensás y decidís el rumbo.", qs:[
+  {id:"p11", txt:"¿Tenés objetivos definidos por escrito para este año?", tipo:"radio", req:1, opts:["Sí","No"],
+    fu:[{id:"p11b", txt:"¿Cuáles?", tipo:"textarea", when:v=>v==="Sí"}]},
+  {id:"p12", txt:"¿Cuál es el principal objetivo de tu negocio para los próximos 12 meses? (elegí uno)", tipo:"radio", req:1, opts:["Vender más","Mejorar la rentabilidad","Ordenar la operación","Delegar más","Formar equipo","Expandirme","Mantenerme","Otro"]},
+  {id:"p13", txt:"Cuando aparece un problema que se repite, ¿qué suele pasar?", tipo:"radio", req:1, opts:["Lo resuelvo en el momento y sigo","Busco la causa para que no vuelva a pasar","Depende del día y del problema"]},
+  {id:"p14", txt:"¿Qué decisión venís postergando desde hace más de seis meses?", tipo:"textarea", req:1},
+ ]},
+ {t:"Cómo vendés", d:"Tus clientes y tus ventas.", qs:[
+  {id:"p15", txt:"¿De dónde salen hoy tus clientes? (marcá todas las que apliquen)", tipo:"multi", req:1, opts:["Recomendación / boca a boca","Redes sociales","Publicidad paga","Local o punto de venta","Vendedores propios","Marketplace (ML, etc.)","Otro"]},
+  {id:"p16", txt:"Para conseguir clientes nuevos, ¿hacés algo de manera constante o llegan solos?", tipo:"radio", req:1, opts:["Tengo acciones constantes","Hago algo cada tanto","Llegan solos (recomendación, ubicación, etc.)"]},
+  {id:"p17", txt:"De la gente que se interesa por lo que vendés, ¿sabés qué porcentaje termina comprando?", tipo:"radio", req:1, opts:["Sí","No"],
+    fu:[{id:"p17b", txt:"¿Cuál, aproximadamente?", tipo:"text", when:v=>v==="Sí"},
+        {id:"p17c", txt:"¿Por qué no lo medís?", tipo:"text", when:v=>v==="No"}]},
+  {id:"p18", txt:"¿Qué tan diversificados están hoy los ingresos de tu negocio?", tipo:"radio", req:1, opts:["Ningún cliente representa una parte importante de mis ingresos","Tengo algunos clientes importantes, pero no ponen en riesgo el negocio","Si perdiera uno o dos clientes importantes, mi negocio se vería muy afectado","No estoy seguro"]},
+ ]},
+ {t:"Los números", d:"Sin juicio: acá está el mayor potencial de mejora de casi todos los negocios.", qs:[
+  {id:"p19", txt:"De tus productos o servicios, ¿sabés cuáles te dejan más ganancia y cuáles casi nada?", tipo:"radio", req:1, opts:["Sí, lo tengo claro","Tengo una idea aproximada","No lo sé con certeza"],
+    fu:[{id:"p19b", txt:"¿Usás esa información para decidir precios o qué impulsar?", tipo:"radio", opts:["Sí","No"], when:v=>v==="Sí, lo tengo claro"||v==="Tengo una idea aproximada"}]},
+  {id:"p20", txt:"¿Tenés visibilidad del flujo de caja esperado para los próximos tres meses?", tipo:"radio", req:1, opts:["Sí","Parcialmente","No"]},
+  {id:"p21", txt:"¿Las finanzas del negocio están separadas de tus finanzas personales?", tipo:"radio", req:1, opts:["Sí, totalmente","Parcialmente","No, es todo junto"]},
+ ]},
+ {t:"Cómo operás", d:"El día a día del negocio.", qs:[
+  {id:"p22", txt:"Si te tomaras una semana completa sin trabajar, ¿el negocio sigue funcionando?", tipo:"radio", req:1, opts:["Sí, con normalidad","A media máquina","Se frena por completo"],
+    fu:[{id:"p22b", txt:"¿Por qué?", tipo:"text", when:v=>!!v}]},
+  {id:"p23", txt:"¿Qué parte del negocio depende solo de vos (o de una sola persona)?", tipo:"textarea", req:1},
+  {id:"p24", txt:"Las decisiones importantes del negocio, ¿las tomás mirando números o principalmente por intuición?", tipo:"radio", req:1, opts:["Con números e indicadores que reviso seguido","Miro algunos números cuando hace falta","Principalmente por intuición y experiencia"],
+    fu:[{id:"p24b", txt:"¿Con qué llevás hoy los números del negocio?", tipo:"radio", opts:["De memoria","Cuaderno o papeles","Planillas (Excel, Google Sheets)","Sistema o aplicación de gestión"], when:v=>!!v}]},
+  {id:"p25", txt:"Si tu negocio creciera un 30% en los próximos meses, ¿está preparado para absorber ese crecimiento sin problemas importantes?", tipo:"radio", req:1, opts:["Sí","En gran parte sí","Tengo dudas","No"],
+    fu:[{id:"p25b", txt:"¿Qué pensás que sería lo primero que empezaría a fallar?", tipo:"textarea", when:v=>!!v&&v!=="Sí"},
+        {id:"p25c", txt:"¿Qué es lo que te da esa seguridad?", tipo:"textarea", when:v=>v==="Sí"}]},
+ ]},
+ {t:"Tu equipo", d:"Las personas que hacen el negocio.", qs:[
+  {id:"p26", txt:"¿Cada persona del equipo sabe con claridad qué se espera de ella?", tipo:"radio", req:1, opts:["Sí","Parcialmente","No"], rama:"equipo"},
+  {id:"p27", txt:"¿Se juntan de manera periódica a revisar cómo viene el negocio?", tipo:"radio", req:1, opts:["Sí","No"], rama:"equipo",
+    fu:[{id:"p27b", txt:"¿Con qué frecuencia?", tipo:"text", when:v=>v==="Sí"},
+        {id:"p27c", txt:"¿Por qué no?", tipo:"text", when:v=>v==="No"}]},
+  {id:"p28", txt:"¿Tenés algún criterio definido para sumar gente al equipo?", tipo:"radio", req:1, opts:["Sí","No"], rama:"equipo",
+    fu:[{id:"p28b", txt:"Contame brevemente", tipo:"text", when:v=>v==="Sí"}]},
+  {id:"p26b", txt:"¿Hay tareas que hoy hacés vos y que podrías delegar o tercerizar?", tipo:"radio", req:1, opts:["Sí, varias","Algunas","No, todo lo tengo que hacer yo","Ya tercerizo lo que puedo"], rama:"solo",
+    fu:[{id:"p26b2", txt:"¿Cuáles?", tipo:"text", when:v=>v==="Sí, varias"||v==="Algunas"}]},
+ ]},
+ {t:"Para terminar", d:"Últimas preguntas — las más importantes.", qs:[
+  {id:"p29", txt:"¿Qué es lo que más energía te quita hoy en el negocio?", tipo:"textarea", req:1},
+  {id:"p30", txt:"¿Cuáles son hoy tus 2 mayores desafíos? (elegí máximo 2)", tipo:"multi", req:1, max:2, opts:["Vender más","Rentabilidad","Organización interna","Personas y equipo","Finanzas","Tecnología","Mi tiempo personal"]},
+  {id:"p31", txt:"Email para enviarte el diagnóstico", tipo:"email", req:1},
+  {id:"p32", txt:"Con tu diagnóstico en mano, ¿te interesaría una charla de 30 minutos para repasarlo? (sin costo)", tipo:"radio", req:1, opts:["Sí","No"]},
+  {id:"p33", txt:"¿Conocés a alguien más a quien le serviría participar? (nombre y contacto — opcional)", tipo:"text", req:0},
+ ]},
+];
+
+/* ===== Estado ===== */
+const state = {};
+let parte = 0;
+const inicio = Date.now();
+
+function etapa(){ // 'solo' | 'equipo' | null
+  const v = state.p4;
+  if(!v) return null;
+  return v === ET_SOLO ? "solo" : "equipo";
+}
+function visibleQ(q){
+  if(!q.rama) return true;
+  return etapa() === q.rama;
+}
+
+/* ===== Render ===== */
+function empezar(){
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("formShell").style.display = "block";
+  render();
+  window.scrollTo({top:0});
+}
+
+function render(){
+  const p = PARTES[parte];
+  const box = document.getElementById("partBox");
+  let html = `<h2 class="part-title">${p.t}</h2><p class="part-desc">${p.d}</p>`;
+  p.qs.forEach(q => {
+    if(!visibleQ(q)) return;
+    html += `<div class="q" id="q_${q.id}">`;
+    html += `<label class="qtext">${q.txt}${q.req ? "" : " <span style='color:var(--ink-3);font-weight:500'>(opcional)</span>"}</label>`;
+    if(q.nota) html += `<p class="opt-note">${q.nota}</p>`;
+    html += campo(q.id, q);
+    (q.fu||[]).forEach(f => {
+      html += `<div class="follow" id="fu_${f.id}"><label>${f.txt}</label>${campo(f.id, f)}</div>`;
+    });
+    html += `<p class="err-msg">Esta pregunta es necesaria para tu diagnóstico.</p></div>`;
+  });
+  box.innerHTML = html;
+  // restaurar valores + estados visuales
+  p.qs.forEach(q => { if(visibleQ(q)){ restaurar(q); (q.fu||[]).forEach(f => { restaurar(f); toggleFu(q, f); }); }});
+  actualizarProgreso();
+  document.getElementById("btnPrev").style.visibility = parte === 0 ? "hidden" : "visible";
+  document.getElementById("btnNext").textContent = parte === PARTES.length - 1 ? "Enviar y recibir mi diagnóstico ✓" : "Continuar →";
+}
+
+function campo(id, q){
+  const t = q.tipo;
+  if(t === "text")   return `<input type="text" id="in_${id}" oninput="setV('${id}', this.value)">`;
+  if(t === "email")  return `<input type="email" id="in_${id}" placeholder="tu@email.com" oninput="setV('${id}', this.value)">`;
+  if(t === "number") return `<input type="number" id="in_${id}" min="0" max="200" style="max-width:140px" oninput="setV('${id}', this.value)">`;
+  if(t === "textarea") return `<textarea id="in_${id}" oninput="setV('${id}', this.value)"></textarea>`;
+  if(t === "escala"){
+    let h = `<div class="scale" id="in_${id}">`;
+    for(let i=1;i<=10;i++) h += `<button type="button" data-v="${i}" onclick="setEscala('${id}', ${i}, this)">${i}</button>`;
+    return h + "</div>";
+  }
+  if(t === "radio" || t === "multi"){
+    let h = `<div class="opts" id="in_${id}">`;
+    q.opts.forEach((o,i) => {
+      const tp = t === "radio" ? "radio" : "checkbox";
+      h += `<label class="opt" id="opt_${id}_${i}"><input type="${tp}" name="${id}" value="${o.replace(/"/g,'&quot;')}" onchange="setOpt('${id}','${t}',${i},${q.max||0})"><span>${o}</span></label>`;
+    });
+    return h + "</div>";
+  }
+  return "";
+}
+
+function setV(id, v){ state[id] = v.trim() ? v.trim() : undefined; limpiarError(id); }
+function setEscala(id, v, btn){
+  state[id] = v;
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("sel", +b.dataset.v === v));
+  limpiarError(id); refrescarFu(id);
+}
+function setOpt(id, tipo, idx, max){
+  const cont = document.getElementById("in_" + id);
+  const inputs = [...cont.querySelectorAll("input")];
+  if(tipo === "radio"){
+    state[id] = inputs.find(i => i.checked)?.value;
+  } else {
+    let sel = inputs.filter(i => i.checked);
+    if(max && sel.length > max){ inputs[idx].checked = false; sel = inputs.filter(i => i.checked); }
+    state[id] = sel.length ? sel.map(i => i.value).join(" | ") : undefined;
+  }
+  inputs.forEach((i,k) => document.getElementById(`opt_${id}_${k}`).classList.toggle("sel", i.checked));
+  limpiarError(id); refrescarFu(id);
+}
+function refrescarFu(id){
+  PARTES.forEach(p => p.qs.forEach(q => {
+    if(q.id === id) (q.fu||[]).forEach(f => toggleFu(q, f));
+  }));
+}
+function toggleFu(q, f){
+  const el = document.getElementById("fu_" + f.id);
+  if(!el) return;
+  const show = f.when(state[q.id]);
+  el.style.display = show ? "block" : "none";
+  if(!show) delete state[f.id];
+}
+function restaurar(q){
+  const v = state[q.id];
+  if(v === undefined) return;
+  const t = q.tipo;
+  if(t === "escala"){
+    document.querySelectorAll(`#in_${q.id} button`).forEach(b => b.classList.toggle("sel", +b.dataset.v === v));
+  } else if(t === "radio" || t === "multi"){
+    const vals = String(v).split(" | ");
+    const cont = document.getElementById("in_" + q.id);
+    if(cont) [...cont.querySelectorAll("input")].forEach((i,k) => {
+      i.checked = vals.includes(i.value);
+      document.getElementById(`opt_${q.id}_${k}`).classList.toggle("sel", i.checked);
+    });
+  } else {
+    const el = document.getElementById("in_" + q.id);
+    if(el) el.value = v;
+  }
+}
+function limpiarError(id){
+  const q = document.getElementById("q_" + id);
+  if(q) q.classList.remove("error-q");
+  // followups viven dentro del bloque de su pregunta madre
+  document.querySelectorAll(".q.error-q").forEach(el => {
+    const qid = el.id.slice(2);
+    if(document.getElementById("fu_" + id) && el.contains(document.getElementById("fu_" + id))) el.classList.remove("error-q");
+  });
+}
+
+/* ===== Navegación ===== */
+function validarParte(){
+  const p = PARTES[parte];
+  let primero = null;
+  p.qs.forEach(q => {
+    if(!visibleQ(q)) return;
+    let falta = q.req && (state[q.id] === undefined || state[q.id] === "");
+    if(q.tipo === "email" && state[q.id] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state[q.id])) falta = true;
+    const el = document.getElementById("q_" + q.id);
+    el.classList.toggle("error-q", !!falta);
+    if(falta && !primero) primero = el;
+  });
+  if(primero){ primero.scrollIntoView({behavior:"smooth", block:"center"}); return false; }
+  return true;
+}
+function mover(dir){
+  if(dir > 0 && !validarParte()) return;
+  if(dir > 0 && parte === PARTES.length - 1){ enviar(); return; }
+  parte = Math.max(0, Math.min(PARTES.length - 1, parte + dir));
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function actualizarProgreso(){
+  const pct = Math.round((parte) / PARTES.length * 100);
+  document.getElementById("pFill").style.width = Math.max(pct, 4) + "%";
+  document.getElementById("pctLabel").textContent = pct + "%";
+  document.getElementById("partLabel").textContent = `Parte ${parte + 1} de ${PARTES.length} · ${PARTES[parte].t}`;
+}
+
+/* ===== Envío ===== */
+const ORDEN = ["p1","p2","p3","p4","p5","p6","p7","p7b","p8","p8b","p9","p10","p11","p11b","p12","p13","p14","p15","p16","p17","p17b","p17c","p18","p19","p19b","p20","p21","p22","p22b","p23","p24","p24b","p25","p25b","p25c","p26","p27","p27b","p27c","p28","p28b","p26b","p26b2","p29","p30","p31","p32","p33"];
+
+function enviar(){
+  if(document.getElementById("hpField").value){ mostrarGracias(); return; } // bot: descartar en silencio
+  const data = { fecha: new Date().toISOString(), duracion_seg: Math.round((Date.now() - inicio)/1000) };
+  ORDEN.forEach(k => data[k] = state[k] !== undefined ? String(state[k]) : "");
+  const btn = document.getElementById("btnNext");
+  btn.disabled = true; btn.textContent = "Enviando...";
+  if(SCRIPT_URL.startsWith("http")){
+    fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(data) })
+      .then(() => mostrarGracias())
+      .catch(() => { // reintento simple
+        fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", body: JSON.stringify(data) }).finally(mostrarGracias);
+      });
+  } else {
+    console.warn("MODO PRUEBA: configurar SCRIPT_URL. Datos:", data);
+    mostrarGracias();
+  }
+}
+function mostrarGracias(){
+  document.getElementById("formShell").style.display = "none";
+  document.getElementById("thanks").style.display = "block";
+  window.scrollTo({top:0});
+}
+</script>
+</body>
+</html>
