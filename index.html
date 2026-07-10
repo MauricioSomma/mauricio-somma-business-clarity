@@ -319,6 +319,9 @@
   .whyme-model p{color:rgba(255,255,255,.92);font-size:1.08rem;font-weight:500;margin:0;flex:1;min-width:260px}
   .whyme-model strong{color:#fff}
   @media(max-width:900px){.pillars-grid{grid-template-columns:1fr}.whyme-grid{grid-template-columns:1fr}}
+  /* ABOUT STATS */
+  .about-stats{grid-template-columns:repeat(3,1fr);margin-top:56px}
+  @media(max-width:900px){.about-stats{grid-template-columns:1fr;gap:28px;margin-top:42px;text-align:left}.about-stats .stat{text-align:left}}
   /* HERO QUESTIONS */
   .hero-q{margin-bottom:26px;display:flex;flex-direction:column;gap:9px}
   .hero-q p{font-size:clamp(1.02rem,1.45vw,1.18rem);color:var(--ink-2);font-weight:500;line-height:1.4;padding-left:16px;border-left:2px solid var(--green)}
@@ -348,8 +351,8 @@
     <nav class="nav-links" id="navLinks">
       <a href="#servicios">Cómo ayudo</a>
       <a href="#metodo">Método</a>
-      <a href="#como-trabajo">Caso real</a>
       <a href="#sobre-mi">Sobre Mauricio</a>
+      <a href="#por-que">Por qué yo</a>
       <a href="encuesta.html" style="color:var(--green);font-weight:600">Diagnóstico gratuito</a>
       <a href="#contacto" class="btn btn-primary">Contacto</a>
     </nav>
@@ -387,7 +390,6 @@
       </div>
       <div class="hero-photo reveal">
         <img src="mauricio.jpg" alt="Mauricio Somma" onerror="this.parentNode.classList.add('noimg')">
-        <span class="ph-hint">Subí tu foto como <b>mauricio.jpg</b></span>
       </div>
     </div>
   </section>
@@ -401,14 +403,6 @@
       <a href="encuesta.html" class="btn btn-lg" style="background:var(--green);color:#03281d">Comenzar mi diagnóstico →</a>
     </div>
   </section>
-
-  <!-- POSITIONING BAND -->
-  <div class="band petrol">
-    <div class="wrap band-inner">
-      <h2 class="reveal">Las mejores decisiones se basan en <em>información</em>, no en intuición.</h2>
-      <span class="small reveal">Cuando la información es clara, las buenas decisiones llegan solas.</span>
-    </div>
-  </div>
 
   <!-- IDENTIFY -->
   <section class="identify" id="identify">
@@ -424,38 +418,6 @@
         <div class="ident-item reveal"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><p>Decidís por intuición porque no tenés números confiables.</p></div>
         <div class="ident-item reveal"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><p>La cobranza se volvió un dolor de cabeza.</p></div>
         <div class="ident-item reveal"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><p>Buscás un gerente que haga despegar el negocio y no aparece.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRANSFORMATION -->
-  <section id="cambio">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <p class="eyebrow">La transformación</p>
-        <h2>Lo que cambia después de trabajar juntos</h2>
-      </div>
-      <div class="trans-grid">
-        <div class="trans-row reveal">
-          <div class="trans-cell trans-before"><span class="dot red"></span>Las ventas dependen de tu esfuerzo diario</div>
-          <div class="trans-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="trans-cell trans-after"><span class="dot grn"></span>Un sistema comercial que genera ventas previsibles</div>
-        </div>
-        <div class="trans-row reveal">
-          <div class="trans-cell trans-before"><span class="dot red"></span>Decisiones por intuición</div>
-          <div class="trans-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="trans-cell trans-after"><span class="dot grn"></span>Números simples para decidir y crecer</div>
-        </div>
-        <div class="trans-row reveal">
-          <div class="trans-cell trans-before"><span class="dot red"></span>Procesos improvisados</div>
-          <div class="trans-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="trans-cell trans-after"><span class="dot grn"></span>Procesos y roles claros que sostienen el crecimiento</div>
-        </div>
-        <div class="trans-row reveal">
-          <div class="trans-cell trans-before"><span class="dot red"></span>Todo depende de vos</div>
-          <div class="trans-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <div class="trans-cell trans-after"><span class="dot grn"></span>Una empresa que crece sin depender de vos</div>
-        </div>
       </div>
     </div>
   </section>
@@ -505,13 +467,22 @@
     </div>
   </section>
 
-  <!-- COMMITMENT BAND -->
-  <div class="band petrol">
-    <div class="wrap band-inner">
-      <h2 class="reveal">Mi compromiso no termina ahí.</h2>
-      <span class="small reveal">A diferencia de una consultoría tradicional, sigo acompañando al dueño y al equipo: resuelvo nuevos desafíos, ajusto el rumbo cuando hace falta y me aseguro de que los cambios se sostengan en el tiempo.</span>
+  <!-- ABOUT -->
+  <section class="about" id="sobre-mi">
+    <div class="wrap">
+      <div class="about-text reveal" style="max-width:760px">
+        <p class="eyebrow">Sobre Mauricio</p>
+        <h2>Durante más de veinte años vi el mismo problema repetirse.</h2>
+        <p>Después de liderar <strong>operaciones, áreas comerciales y equipos</strong> durante más de veinte años, entendí algo: las empresas no dejan de crecer por falta de esfuerzo. Dejan de crecer porque pierden <strong>foco y dirección</strong>.</p>
+        <p>Por eso desarrollé el <strong>Método 4E</strong>: una forma simple y probada de ordenar una empresa para que <strong>crezca de forma rentable y sin depender de su dueño</strong>. Y cuando un desafío necesita conocimiento específico —marketing digital, legal, selección, tecnología— lo resuelvo con una <strong>red de especialistas de confianza</strong>. Vos tenés un solo referente al frente: yo.</p>
+      </div>
+      <div class="stats-grid about-stats">
+        <div class="stat reveal"><div class="big">20+</div><p>años liderando empresas</p></div>
+        <div class="stat reveal"><div class="big">1.000+</div><p>personas gestionadas</p></div>
+        <div class="stat reveal"><div class="big" style="font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.25">Estrategia · Operaciones · Desarrollo de Negocios</div><p>experiencia integral en gestión</p></div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- WHY ME -->
   <section class="whyme" id="por-que">
@@ -528,153 +499,11 @@
         <div class="whyme-item reveal"><span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><h3>Mi objetivo es tu autonomía</h3><p>Que tu empresa crezca y deje de depender de vos para funcionar.</p></div></div>
       </div>
       <div class="whyme-model reveal">
-        <p><strong>Más que un consultor:</strong> te acompaño mes a mes en la dirección de tu empresa para resolver lo que vaya apareciendo. Un socio estratégico, no un proyecto de tres meses que termina y te deja solo.</p>
+        <p><strong>Más que un consultor:</strong> te acompaño mes a mes en la dirección de tu empresa, resuelvo nuevos desafíos, ajusto el rumbo cuando hace falta y me aseguro de que los cambios se sostengan en el tiempo. Un socio estratégico, no un proyecto de tres meses que termina y te deja solo.</p>
         <a href="#contacto" class="btn btn-primary">Quiero esto para mi empresa</a>
       </div>
     </div>
   </section>
-
-  <!-- ABOUT -->
-  <section class="about" id="sobre-mi">
-    <div class="wrap">
-      <div class="about-text reveal" style="max-width:760px">
-        <p class="eyebrow">Sobre Mauricio</p>
-        <h2>Durante más de veinte años vi el mismo problema repetirse.</h2>
-        <p>Empresas que crecían, que facturaban más, pero que cada vez tenían <strong>menos claridad</strong>.</p>
-        <p>Después de liderar <strong>operaciones, áreas comerciales y equipos</strong> durante más de veinte años, entendí algo: las empresas no dejan de crecer por falta de esfuerzo. Dejan de crecer porque pierden <strong>foco y dirección</strong>.</p>
-        <p>Por eso desarrollé el <strong>Método 4E</strong>: una forma simple y probada de ordenar una empresa para que <strong>crezca de forma rentable y sin depender de su dueño</strong>.</p>
-        <p>Y cuando un desafío necesita conocimiento específico —marketing digital, legal, selección, tecnología— lo resuelvo con una <strong>red de especialistas de confianza</strong>. Vos tenés un solo referente al frente: yo.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS / AUTHORITY -->
-  <section id="autoridad">
-    <div class="wrap">
-      <div class="stats-grid">
-        <div class="stat reveal"><div class="big">20+</div><p>años liderando empresas</p></div>
-        <div class="stat reveal"><div class="big">1.000+</div><p>personas gestionadas</p></div>
-        <div class="stat reveal"><div class="big" style="font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.25">Estrategia · Operaciones · Desarrollo de Negocios</div><p>experiencia integral en gestión</p></div>
-        <div class="stat reveal"><div class="big" style="font-size:clamp(1.05rem,1.9vw,1.45rem);line-height:1.25">Reducción de costos vía rediseño de procesos</div><p>operaciones más eficientes</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT YOU GET -->
-  <section id="recibis" class="identify">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <p class="eyebrow">El resultado</p>
-        <h2>¿Qué recibís?</h2>
-        <p style="margin-left:auto;margin-right:auto">No recibís un informe. Recuperás una forma distinta de dirigir tu empresa.</p>
-      </div>
-      <div class="get-grid">
-        <div class="get-item reveal"><div class="get-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Claridad</h3><p>Saber qué está pasando de verdad.</p></div>
-        <div class="get-item reveal"><div class="get-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/></svg></div><h3>Prioridades</h3><p>Qué resolver primero.</p></div>
-        <div class="get-item reveal"><div class="get-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Plan</h3><p>Un camino concreto a 90 días.</p></div>
-        <div class="get-item reveal"><div class="get-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 14v3M12 10v7M16 7v10"/></svg></div><h3>Números</h3><p>Los pocos que importan, a la vista. Lo que no se mide, no se puede mejorar.</p></div>
-        <div class="get-item reveal"><div class="get-ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></div><h3>Acompañamiento</h3><p>Que no te suelten a mitad de camino.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CASE / HOW I WORK -->
-  <section id="como-trabajo">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">Caso real</p>
-        <h2>El Método 4E aplicado, en un caso real</h2>
-        <p>Una historia concreta de cómo trabajo. Proyecto en marcha.</p>
-      </div>
-      <div class="case-card reveal">
-        <div class="case-top">
-          <h3>Caso: empresa de salud mental</h3>
-          <span class="case-tag">En marcha</span>
-        </div>
-        <div class="case-body">
-          <div class="case-block">
-            <h4>Dónde estaban</h4>
-            <p>Una plataforma de salud mental, que ayuda a empresas a dar acceso a terapia para sus equipos, había crecido rápido. El problema ya no era conseguir clientes: era que la operación, el seguimiento de oportunidades y los números no acompañaban ese crecimiento.</p>
-          </div>
-          <div class="case-block">
-            <h4>Qué encontramos</h4>
-            <p>Procesos que funcionaban de memoria, poca visibilidad sobre los números clave y decisiones que dependían de pocas personas. Mucho esfuerzo, poca claridad.</p>
-          </div>
-          <div class="case-block" style="border-right:1px solid var(--line)">
-            <h4>Qué hicimos · Método 4E</h4>
-            <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Entender: diagnóstico a fondo del negocio</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Estructurar: procesos e indicadores clave</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Ejecutar: los cambios, junto al equipo</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Escalar: ordenar para crecer sin perder el rumbo</li>
-            </ul>
-          </div>
-          <div class="case-block">
-            <h4>Hoy</h4>
-            <p>Proyecto en marcha desde 2026. Ya está más ordenado el seguimiento de oportunidades y los números clave empiezan a estar a la vista. Los resultados medidos los vamos a compartir a medida que avancen.</p>
-          </div>
-        </div>
-        <div class="case-state">📈 <strong>Próximamente:</strong> tiempo de respuesta, organización y resultados medidos.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHO -->
-  <section class="who" id="con-quien">
-    <div class="wrap who-inner">
-      <p class="eyebrow reveal" style="margin-bottom:14px">¿Con quién trabajo?</p>
-      <h3 class="reveal">Empresas pyme y emprendedores.</h3>
-      <p class="sz reveal">Que quieren mejorar sus procesos de punta a punta: desde ventas, operaciones e indicadores hasta cobranzas.</p>
-      <div class="who-chips">
-        <span class="who-chip reveal">Servicios</span>
-        <span class="who-chip reveal">Distribución</span>
-        <span class="who-chip reveal">Tecnología</span>
-        <span class="who-chip reveal">Salud</span>
-        <span class="who-chip reveal">Comercios B2B</span>
-        <span class="who-chip reveal">Y más</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- FILTER -->
-  <section id="para-quien">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <p class="eyebrow">Para quién es</p>
-        <h2>Esto no es para todos. Y está bien.</h2>
-      </div>
-      <div class="filter-grid">
-        <div class="filter-card no reveal">
-          <h3>No es para vos si…</h3>
-          <ul>
-            <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Buscás soluciones mágicas o resultados de un día para el otro.</li>
-            <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>No estás dispuesto a cambiar cómo venís haciendo las cosas.</li>
-          </ul>
-        </div>
-        <div class="filter-card si reveal">
-          <h3>Sí es para vos si…</h3>
-          <ul>
-            <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Estás dispuesto a ordenar tu negocio.</li>
-            <li><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Querés hacer crecer tu empresa y dejar de depender de vos.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COST OF INACTION -->
-  <div class="band cost">
-    <div class="wrap band-inner">
-      <h2 class="reveal">El costo de no ordenar una empresa rara vez aparece en un balance.</h2>
-      <div class="cost-list">
-        <span class="cost-chip reveal">Decisiones equivocadas</span>
-        <span class="cost-chip reveal">Tiempo perdido</span>
-        <span class="cost-chip reveal">Equipos desalineados</span>
-        <span class="cost-chip reveal">Clientes que se van</span>
-        <span class="cost-chip reveal">Un dueño trabajando 12 horas por día</span>
-      </div>
-    </div>
-  </div>
 
   <!-- CONTACT -->
   <!-- DIAGNÓSTICO GRATUITO -->
